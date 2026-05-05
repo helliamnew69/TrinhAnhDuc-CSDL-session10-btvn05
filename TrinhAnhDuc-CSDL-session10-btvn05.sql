@@ -1,0 +1,51 @@
+CREATE DATABASE IF NOT EXISTS HospitalUnionDB;
+USE HospitalUnionDB;
+
+CREATE TABLE Records_North (
+    Record_ID INT,
+    Patient_Name VARCHAR(100),
+    Diagnosis TEXT,
+    Record_Date DATE
+);
+
+CREATE TABLE Records_South (
+    Record_ID INT,
+    Patient_Name VARCHAR(100),
+    Diagnosis TEXT,
+    Record_Date DATE
+);
+
+-- Miền Bắc
+INSERT INTO Records_North VALUES
+(1, 'Nguyen Van A', 'Flu', '2026-04-28'),
+(2, 'Tran Van C', 'Fever', '2026-04-27');
+
+-- Miền Nam (có trùng ID = 1)
+INSERT INTO Records_South VALUES
+(1, 'Le Thi B', 'Cold', '2026-04-28'),
+(3, 'Pham Thi D', 'Cough', '2026-04-26');
+
+
+CREATE VIEW National_Record_View AS
+SELECT 
+    Record_ID,
+    Patient_Name,
+    Diagnosis,
+    Record_Date,
+    'North' AS Branch_Name
+FROM Records_North
+
+UNION ALL
+
+SELECT 
+    Record_ID,
+    Patient_Name,
+    Diagnosis,
+    Record_Date,
+    'South' AS Branch_Name
+FROM Records_South;
+
+-- 5. KIỂM TRA VIEW
+
+
+SELECT * FROM National_Record_View;
